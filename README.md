@@ -11,6 +11,7 @@ This repository documents my journey of understanding and experimenting with the
 - Hugging Face (transformers & datasets)
 
 ## Revisiting the basics: Feed-Forward Neural Networks (FFNN)
+```FFNN``` folder:
 - ```data.py```: This script generates a synthetic DNA classification dataset. It creates random DNA sequences, encodes nucleotides as integers (A=0, C=1, G=2, T=3) and assigns binary labels based on the proportion of adenine nucleotides.
   
 - ```train.py```: This script defines and trains a feed-forward neural network (FFNN) comprising an embedding layer, a mean pooling operation, and a linear classification layer. 
