@@ -11,6 +11,8 @@ This repository documents my journey of understanding and experimenting with the
 - Hugging Face (transformers & datasets)
 
 ## Revisiting the basics: Feed-Forward Neural Networks (FFNN)
+The aim of the model is to classify synthetic DNA sequences into one of two classes based on the number of adenine (A) nucleotides they contain. 
+
 ```FFNN``` folder:
 - ```data.py```: This script generates a synthetic DNA classification dataset. It creates random DNA sequences, encodes nucleotides as integers (A=0, C=1, G=2, T=3) and assigns binary labels based on the proportion of adenine nucleotides.
   
