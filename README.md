@@ -18,5 +18,13 @@ The aim of the model is to classify synthetic DNA sequences into one of two clas
   
 - ```train.py```: This script defines and trains a feed-forward neural network (FFNN) comprising an embedding layer, a mean pooling operation, and a linear classification layer. 
 
+## Convolutional Neural Network (CNN)
+The aim of this project is to classify DNA sequences based on whether they contain a specific motif (ATG). The model must learn that the order of nucleotides matters, not just their overall frequency.
+
+```CNN``` folder:
+- ```data.py```
+  
+- ```train.py```
+  
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
