@@ -4,11 +4,11 @@
 This repository documents my journey of understanding and experimenting with the Transformer architecture from first principles. The goal is to develop an implementation-level understanding of how each component works. 
 
 ## Tools
-- Python 3
 - PyTorch
+- Hugging Face (transformers & datasets)
+- Python3
 - NumPy
 - Matplotlib
-- Hugging Face (transformers & datasets)
 
 ## Subprojects
 To keep my learning structured, I organized it into several subprojects:
@@ -29,7 +29,7 @@ The aim of the model is to classify synthetic DNA sequences into one of two clas
 The aim of this project is to classify DNA sequences based on whether they contain a specific motif (ATG). The model must learn that the order of nucleotides matters, not just their overall frequency.
 
 ```CNN``` folder:
-- ```data.py```: This script generates a DNA dataset similar to the ```FFNN``` miniproject, however here half of the sequences are forced to contain the motif "ATG".
+- ```data.py```: This script generates a DNA dataset similar to the ```FFNN``` model, however here half of the sequences are forced to contain the motif "ATG".
   
 - ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
   
