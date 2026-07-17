@@ -12,8 +12,8 @@ This repository documents my journey of understanding and experimenting with the
 
 ## Subprojects
 To keep my learning structured, I organized it into several subprojects:
-- ```FFNN```
-- ```CNN```
+1. ```FFNN```
+2. ```CNN```
   
 More detailed descriptions of each subproject can be found below.
 
