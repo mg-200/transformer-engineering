@@ -24,7 +24,7 @@ The aim of this project is to classify DNA sequences based on whether they conta
 ```CNN``` folder:
 - ```data.py```
   
-- ```train.py```
+- ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
   
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
