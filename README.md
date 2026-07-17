@@ -11,7 +11,11 @@ This repository documents my journey of understanding and experimenting with the
 - Hugging Face (transformers & datasets)
 
 ## Subprojects
-
+To keep my learning structured, I organized it into several subprojects:
+- ```FFNN```
+- ```CNN```
+  
+More detailed descriptions of each subproject can be found below.
 
 ## Revisiting the basics: Feed-Forward Neural Networks (FFNN)
 The aim of the model is to classify synthetic DNA sequences into one of two classes based on the number of adenine (A) nucleotides they contain. 
