@@ -18,7 +18,7 @@ To keep my learning structured, I organized it into several subprojects:
   
 More detailed descriptions of each subproject can be found below.
 
-## Revisiting the basics: Feed-Forward Neural Networks (FFNN)
+## 1. Revisiting the basics: Feed-Forward Neural Networks (FFNN)
 The aim of the model is to classify synthetic DNA sequences into one of two classes based on the number of adenine (A) nucleotides they contain. 
 
 ```FFNN``` folder:
@@ -26,7 +26,7 @@ The aim of the model is to classify synthetic DNA sequences into one of two clas
   
 - ```train.py```: This script defines and trains a feed-forward neural network (FFNN) comprising an embedding layer, a mean pooling operation, and a linear classification layer. 
 
-## Convolutional Neural Network (CNN)
+## 2. Convolutional Neural Network (CNN)
 The aim of this project is to classify DNA sequences based on whether they contain a specific motif (ATG). The model must learn that the order of nucleotides matters, not just their overall frequency.
 
 ```CNN``` folder:
@@ -34,7 +34,7 @@ The aim of this project is to classify DNA sequences based on whether they conta
   
 - ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
 
-## A single-layer self-attention NN
+## 3. A single-layer self-attention NN
 The aim is to learn self-attention from scratch by predicting whether a DNA sequence contains two motifs that are far apart. The key idea is that motif1 (ATG) needs to "find" motif2 (TAA), even though they may be 15–20 bases apart.
 
 ```self_attention``` folder:
