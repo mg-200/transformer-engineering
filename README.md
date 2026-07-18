@@ -38,7 +38,7 @@ The aim of this project is to classify DNA sequences based on whether they conta
 The aim is to learn self-attention from scratch by predicting whether a DNA sequence contains two motifs that are far apart. The key idea is that motif1 (ATG) needs to "find" motif2 (TAA), even though they may be 15–20 bases apart.
 
 ```self_attention``` folder:
-- ```data.py```
+- ```data.py```: Compared with the CNN project, the dataset was redesigned to classify DNA sequences based on the presence of two independent motifs (ATG and TAA) distributed across a longer sequence, introducing a long-range dependency that motivates the use of a self-attention architecture.
   
 - ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
 
