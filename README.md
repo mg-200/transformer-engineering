@@ -14,6 +14,7 @@ This repository documents my journey of understanding and experimenting with the
 To keep my learning structured, I organized it into several subprojects:
 1. ```FFNN```
 2. ```CNN```
+3. ```self_attention```
   
 More detailed descriptions of each subproject can be found below.
 
@@ -38,7 +39,7 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
 
 ```self_attention``` folder:
 - ```data.py```
-- 
+  
 - ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
 
 ## Acknowledgements
