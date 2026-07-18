@@ -32,6 +32,10 @@ The aim of this project is to classify DNA sequences based on whether they conta
 - ```data.py```: This script generates a DNA dataset similar to the ```FFNN``` model, however here half of the sequences are forced to contain the motif "ATG".
   
 - ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
-  
+
+## A single-layer self-attention NN
+The aim is to learn self-attention from scratch by predicting whether a DNA sequence contains two motifs that are far apart. The key idea is that motif1 (ATG) needs to "find" motif2 (TAA), even though they may be 15–20 bases apart.
+
+
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
