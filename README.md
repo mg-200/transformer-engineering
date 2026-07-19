@@ -1,16 +1,24 @@
 # Transformers from scratch
 
 ## Overview
-This repository documents my journey of understanding and experimenting with the Transformer architecture from first principles. The goal is to develop an implementation-level understanding of how each component works.
+This repository documents my journey of understanding and experimenting with the Transformer architecture from first principles. The goal is to develop an implementation-level understanding of how each component works. 
 
 ## Tools
-- Python 3
 - PyTorch
+- Hugging Face (transformers & datasets)
+- Python3
 - NumPy
 - Matplotlib
-- Hugging Face (transformers & datasets)
 
-## Revisiting the basics: Feed-Forward Neural Networks (FFNN)
+## Subprojects
+To keep my learning structured, I organized it into several subprojects:
+1. ```FFNN```
+2. ```CNN```
+3. ```self_attention```
+  
+More detailed descriptions of each subproject can be found below.
+
+## 1. Revisiting the basics: Feed-Forward Neural Networks (FFNN)
 The aim of the model is to classify synthetic DNA sequences into one of two classes based on the number of adenine (A) nucleotides they contain. 
 
 ```FFNN``` folder:
@@ -18,13 +26,21 @@ The aim of the model is to classify synthetic DNA sequences into one of two clas
   
 - ```train.py```: This script defines and trains a feed-forward neural network (FFNN) comprising an embedding layer, a mean pooling operation, and a linear classification layer. 
 
-## Convolutional Neural Network (CNN)
+## 2. Convolutional Neural Network (CNN)
 The aim of this project is to classify DNA sequences based on whether they contain a specific motif (ATG). The model must learn that the order of nucleotides matters, not just their overall frequency.
 
 ```CNN``` folder:
-- ```data.py```
+- ```data.py```: This script generates a DNA dataset similar to the ```FFNN``` model, however here half of the sequences are forced to contain the motif "ATG".
   
-- ```train.py```
+- ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
+
+## 3. A single-layer self-attention NN
+The aim is to learn self-attention from scratch by predicting whether a DNA sequence contains two motifs that are far apart. The key idea is that motif1 (ATG) needs to "find" motif2 (TAA), even though they may be 15–20 bases apart.
+
+```self_attention``` folder:
+- ```data.py```: Compared with the CNN project, the dataset was redesigned to classify DNA sequences based on the presence of two independent motifs (ATG and TAA) distributed across a longer sequence, introducing a long-range dependency that motivates the use of a self-attention architecture.
   
+- ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
+
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
