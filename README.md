@@ -44,6 +44,10 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
 
 ## 4. Multi-Head Self-Attention Network
 
+```multi_head_self_attention``` folder:
+- ```data.py```: Exactly the same as ```data.py``` in the 3. A single-layer self-attention NN project, see ```self_attention``` folder.
+
+- ```train.py```: 
 
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
