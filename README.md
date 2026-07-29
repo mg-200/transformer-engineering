@@ -47,7 +47,7 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
 ```multi_head_self_attention``` folder:
 - ```data.py```: Exactly the same as ```data.py``` in the 3. A single-layer self-attention NN project, see ```self_attention``` folder.
 
-- ```train.py```: 
+- ```train.py```: Two changes compared with Project 3 (the ```self_attention``` folder): the model now uses PyTorch's built-in MultiheadAttention layer and learns several attention patterns ("heads") simultaneously. Everything else remained the same.
 
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
