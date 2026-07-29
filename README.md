@@ -42,5 +42,8 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
   
 - ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
 
+## 4. Multi-Head Self-Attention Network
+
+
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
