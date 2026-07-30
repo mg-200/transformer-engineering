@@ -43,13 +43,20 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
   
 - ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
 
-## 4. Multi-Head Self-Attention Network
+## 4. Multi-head self-attention network
 This project aims to improve on the single-head self-attention model by using multiple attention heads, allowing the network to learn different types of relationships between nucleotide positions simultaneously. It replaces the manually implemented attention with PyTorch’s nn.MultiheadAttention.
 
 ```multi_head_self_attention``` folder:
 - ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
 
 - ```train.py```: Two changes compared with Project 3 (the ```self_attention``` folder): the model now uses PyTorch's built-in MultiheadAttention layer and learns several attention patterns ("heads") simultaneously. Everything else remained the same.
+
+## 5. Full transformer encoder
+This project aims to extend the multi-head self-attention network into a full Transformer encoder by adding residual connections, layer normalization and a feed-forward network.
+
+```full_transformer_encoder``` folder:
+- ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
+- ```train.py```
 
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool.
