@@ -16,6 +16,8 @@ This repository documents my journey of understanding and experimenting with the
 - NumPy
 - Matplotlib
 
+<br>
+
 ## Subprojects
 To keep my learning structured, I organized it into several subprojects:
 1. ```FFNN```
@@ -26,7 +28,7 @@ To keep my learning structured, I organized it into several subprojects:
   
 More detailed descriptions of each subproject can be found below.
 
-## 1. Revisiting the basics: Feed-Forward Neural Networks (FFNN)
+### 1. Revisiting the basics: Feed-Forward Neural Networks (FFNN)
 The aim of the model is to classify synthetic DNA sequences into one of two classes based on the number of adenine (A) nucleotides they contain. 
 
 ```FFNN``` folder:
@@ -34,7 +36,7 @@ The aim of the model is to classify synthetic DNA sequences into one of two clas
   
 - ```train.py```: This script defines and trains a feed-forward neural network (FFNN) comprising an embedding layer, a mean pooling operation, and a linear classification layer. 
 
-## 2. Convolutional Neural Network (CNN)
+### 2. Convolutional Neural Network (CNN)
 The aim of this project is to classify DNA sequences based on whether they contain a specific motif (ATG). The model must learn that the order of nucleotides matters, not just their overall frequency.
 
 ```CNN``` folder:
@@ -42,7 +44,7 @@ The aim of this project is to classify DNA sequences based on whether they conta
   
 - ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
 
-## 3. A single-layer self-attention NN
+### 3. A single-layer self-attention NN
 The aim is to learn self-attention from scratch by predicting whether a DNA sequence contains two motifs that are far apart. The key idea is that motif1 (ATG) needs to "find" motif2 (TAA), even though they may be 15–20 bases apart.
 
 ```self_attention``` folder:
@@ -50,7 +52,7 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
   
 - ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
 
-## 4. Multi-head self-attention network
+### 4. Multi-head self-attention network
 This project aims to improve on the single-head self-attention model by using multiple attention heads, allowing the network to learn different types of relationships between nucleotide positions simultaneously. It replaces the manually implemented attention with PyTorch’s nn.MultiheadAttention.
 
 ```multi_head_self_attention``` folder:
@@ -58,12 +60,14 @@ This project aims to improve on the single-head self-attention model by using mu
 
 - ```train.py```: Two changes compared with Project 3 (the ```self_attention``` folder): the model now uses PyTorch's built-in MultiheadAttention layer and learns several attention patterns ("heads") simultaneously. Everything else remained the same.
 
-## 5. Full transformer encoder
+### 5. Full transformer encoder
 This project aims to extend the multi-head self-attention network into a full Transformer encoder by adding residual connections, layer normalization and a feed-forward network.
 
 ```full_transformer_encoder``` folder:
 - ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
 - ```train.py```
+
+<br>
 
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool. The workflow diagram in README was generated with ChatGPT.
