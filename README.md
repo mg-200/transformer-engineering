@@ -16,6 +16,7 @@ To keep my learning structured, I organized it into several subprojects:
 2. ```CNN```
 3. ```self_attention```
 4. ```multi_head_self_attention```
+5. ```Full transformer encoder```
   
 More detailed descriptions of each subproject can be found below.
 
