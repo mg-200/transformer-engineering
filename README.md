@@ -3,6 +3,12 @@
 ## Overview
 This repository documents my journey of understanding and experimenting with the Transformer architecture from first principles. The goal is to develop an implementation-level understanding of how each component works. 
 
+<br>
+
+![Alt text](README_workflow.png)
+
+<br>
+
 ## Tools
 - PyTorch
 - Hugging Face (transformers & datasets)
@@ -16,7 +22,7 @@ To keep my learning structured, I organized it into several subprojects:
 2. ```CNN```
 3. ```self_attention```
 4. ```multi_head_self_attention```
-5. ```Full transformer encoder```
+5. ```full_transformer_encoder```
   
 More detailed descriptions of each subproject can be found below.
 
@@ -60,4 +66,4 @@ This project aims to extend the multi-head self-attention network into a full Tr
 - ```train.py```
 
 ## Acknowledgements
-ChatGPT (OpenAI) was used as a learning and reference tool.
+ChatGPT (OpenAI) was used as a learning and reference tool. The workflow diagram in README was generated with ChatGPT.
