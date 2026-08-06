@@ -61,10 +61,11 @@ This project aims to improve on the single-head self-attention model by using mu
 - ```train.py```: Two changes compared with Project 3 (the ```self_attention``` folder): the model now uses PyTorch's built-in MultiheadAttention layer and learns several attention patterns ("heads") simultaneously. Everything else remained the same.
 
 ### 5. Full transformer encoder
+This project introduces a full Transformer encoder allowing the model to further process and refine the context learned through attention before making a prediction.
 
 ```full_transformer_encoder``` folder:
 - ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
-- ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalization, and a Feed-Forward Network.
+- ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalisation, and a Feed-Forward Network.
 
 <br>
 
