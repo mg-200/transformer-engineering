@@ -64,7 +64,7 @@ This project aims to improve on the single-head self-attention model by using mu
 
 ```full_transformer_encoder``` folder:
 - ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
-- ```train.py``` the standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalization, and a Feed-Forward Network.
+- ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalization, and a Feed-Forward Network.
 
 <br>
 
