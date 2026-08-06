@@ -15,6 +15,7 @@ This repository documents my journey of understanding and experimenting with the
 - Python3
 - NumPy
 - Matplotlib
+- Black (code formatting)
 
 <br>
 
