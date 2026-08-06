@@ -1,8 +1,8 @@
 # This project introduces a canonical transformer encoder:
-# Attention -> Residual -> LayerNorm -> FFN -> Residual -> LayerNorm 
+# Attention -> Residual -> LayerNorm -> FFN -> Residual -> LayerNorm
 
-#Attention learns the relationships between nucleotides.
-#The FFN and the rest of the Transformer block learn how to process those relationships into more informative representations.
+# Attention learns the relationships between nucleotides.
+# The FFN and the rest of the Transformer block learn how to process those relationships into more informative representations.
 
 import torch
 from torch import nn
@@ -25,15 +25,12 @@ class TransformerDNA(nn.Module):
 
         # SAME: multi-head self-attention
         self.attention = nn.MultiheadAttention(
-            embed_dim=16,
-            num_heads=4,
-            batch_first=True
+            embed_dim=16, num_heads=4, batch_first=True
         )
 
-
         # NEW: Layer normalization after attention
-        self.norm1 = nn.LayerNorm(16) 
-	# to get a more consistent scale
+        self.norm1 = nn.LayerNorm(16)
+        # to get a more consistent scale
         # FFN (like any neural network) learns more reliably if its inputs are on a reasonably consistent scale
 
         # NEW: Feed-Forward Network (FFN) -- FFN becomes one building block of a much larger architecture — the Transformer
@@ -41,8 +38,8 @@ class TransformerDNA(nn.Module):
         # Expands the representation from 16 → 64 → 16
         self.ffn = nn.Sequential(
             nn.Linear(16, 64),
-            nn.ReLU(), # rectified Linear Unit: if the number is negative → replace it with 0, positive → leave it unchanged
-            nn.Linear(64, 16)
+            nn.ReLU(),  # rectified Linear Unit: if the number is negative → replace it with 0, positive → leave it unchanged
+            nn.Linear(64, 16),
         )
         # After attention has gathered information from other nucleotides,
         # the FFN learns new combinations of the 16 learned features.
@@ -66,35 +63,32 @@ class TransformerDNA(nn.Module):
         x = self.embedding(x)
 
         # SAME
-        positions = torch.arange(
-            x.size(1),
-            device=x.device
-        )
+        positions = torch.arange(x.size(1), device=x.device)
 
         # SAME
         x = x + self.position(positions)
 
         # SAME: multi-head self-attention
-        attention_output, _ = self.attention(
-            x,
-            x,
-            x
-        )
+        attention_output, _ = self.attention(x, x, x)
 
         # NEW: Add the original representation back to the attention output
-        x = x + attention_output #keep the original nucleotide representation and add the information learned by multi-head attention
+        x = (
+            x + attention_output
+        )  # keep the original nucleotide representation and add the information learned by multi-head attention
 
         # NEW: Layer normalization
         x = self.norm1(x)
 
         # NEW: Save the input to the FFN for the second residual connection
-        residual = x #saves a copy of x before it goes into the FFN
+        residual = x  # saves a copy of x before it goes into the FFN
 
         # NEW: Feed-Forward Network
         x = self.ffn(x)
 
         # NEW:
-        x = residual + x #keep the original representation, then add all useful changes the FFN has learned
+        x = (
+            residual + x
+        )  # keep the original representation, then add all useful changes the FFN has learned
 
         # NEW: Second Layer normalization
         x = self.norm2(x)
@@ -112,20 +106,13 @@ class TransformerDNA(nn.Module):
 # SAME
 dataset = DNADataset()
 
-loader = DataLoader(
-    dataset,
-    batch_size=32,
-    shuffle=True
-)
+loader = DataLoader(dataset, batch_size=32, shuffle=True)
 
 model = TransformerDNA()
 
 loss_fn = nn.CrossEntropyLoss()
 
-optimizer = torch.optim.Adam(
-    model.parameters(),
-    lr=0.001
-)
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
 losses = []
 
@@ -150,10 +137,7 @@ for epoch in range(20):
     average_loss = total_loss / len(loader)
     losses.append(average_loss)
 
-    print(
-        f"Epoch {epoch + 1}: "
-        f"Loss = {average_loss:.4f}"
-    )
+    print(f"Epoch {epoch + 1}: " f"Loss = {average_loss:.4f}")
 
 
 # SAME: plot training loss
@@ -165,10 +149,6 @@ plt.xlabel("Epoch")
 plt.ylabel("Loss")
 plt.title("Training Loss")
 
-plt.savefig(
-    "training_loss.png",
-    dpi=300,
-    bbox_inches="tight"
-)
+plt.savefig("training_loss.png", dpi=300, bbox_inches="tight")
 
 plt.show()
