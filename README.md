@@ -67,7 +67,7 @@ This project introduces a full Transformer encoder allowing the model to further
 ```full_transformer_encoder``` folder:
 - ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
 - ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalisation, and a Feed-Forward Network.
-- ```interpret.py```: The aim is to analyse the trained Transformer.
+- ```interpret.py```: The aim is to analyse the trained Transformer by inspecting its learned embeddings, attention patterns and intermediate representations.
 
 <br>
 
