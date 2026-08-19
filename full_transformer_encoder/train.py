@@ -152,3 +152,13 @@ plt.title("Training Loss")
 plt.savefig("training_loss.png", dpi=300, bbox_inches="tight")
 
 plt.show()
+
+# Save the trained model
+torch.save(
+    {
+        "model_state_dict": model.state_dict(),
+        "optimizer_state_dict": optimizer.state_dict(),
+        "loss": average_loss,
+    },
+    "transformer_model.pth"
+)
