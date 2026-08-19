@@ -339,3 +339,107 @@ with torch.no_grad():
 print("\nFinal Transformer representation shape:")
 
 print(x_final.shape)
+
+# =========================================================
+# 15. FOLLOW ONE NUCLEOTIDE THROUGH THE TRANSFORMER
+# =========================================================
+
+# Let's choose nucleotide position 5.
+# This will allow to see how its 16-dimensional representation changes throughout the network.
+
+position_to_inspect = 5
+
+
+print(f"\nInspecting position " f"{position_to_inspect}")
+
+print(f"Nucleotide: " f"{sequence[position_to_inspect]}")
+
+
+print("\nOriginal embedding:")
+
+print(embedded[0, position_to_inspect])
+
+
+print("\nAfter adding position information:")
+
+print(x_with_position[0, position_to_inspect])
+
+
+print("\nAfter attention + residual:")
+
+print(x_after_attention[0, position_to_inspect])
+
+
+print("\nAfter LayerNorm:")
+
+print(x_after_norm1[0, position_to_inspect])
+
+
+print("\nAfter FFN:")
+
+print(ffn_output[0, position_to_inspect])
+
+
+print("\nFinal representation:")
+
+print(x_final[0, position_to_inspect])
+
+
+# =========================================================
+# 16. COMPARE THE REPRESENTATION BEFORE AND AFTER
+# =========================================================
+
+# Plot the original embedding against the final
+# Transformer representation for a selected nucleotide.
+
+original_vector = embedded[0, position_to_inspect].detach().numpy()
+
+
+final_vector = x_final[0, position_to_inspect].detach().numpy()
+
+
+plt.figure(figsize=(10, 4))
+
+
+plt.plot(range(1, 17), original_vector, marker="o", label="Original embedding")
+
+
+plt.plot(range(1, 17), final_vector, marker="o", label="Final representation")
+
+
+plt.xlabel("Embedding dimension")
+
+plt.ylabel("Value")
+
+
+plt.title(
+    f"Representation of nucleotide "
+    f"{position_to_inspect} "
+    f"({sequence[position_to_inspect]})"
+)
+
+
+plt.legend()
+
+
+plt.tight_layout()
+
+
+plt.savefig("representation_before_after.png", dpi=300, bbox_inches="tight")
+
+
+plt.show()
+
+# =========================================================
+# 17. SUMMARY
+# =========================================================
+
+print("\nInterpretation complete.")
+
+print("\nFiles created:")
+
+print("- learned_embeddings.png")
+
+print("- attention_matrix.png")
+
+print("- representation_before_after.png")
