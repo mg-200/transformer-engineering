@@ -83,5 +83,8 @@ This project introduces a full Transformer encoder allowing the model to further
 
 <br>
 
+## Important limitation
+The model was trained on a synthetic DNA dataset, so the observed attention patterns should not be interpreted as confirmed biological mechanisms. The interpretation work demonstrates how to investigate learned sequence representations and provides a foundation for testing whether similar patterns are recovered from real biological data.
+
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool. The workflow diagram in README was generated with ChatGPT.
