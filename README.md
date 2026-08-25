@@ -9,6 +9,9 @@ This repository documents my journey of understanding and experimenting with the
 
 <br>
 
+I progressively built a DNA sequence model from a feed-forward network → CNN → self-attention → multi-head self-attention → Transformer encoder, learning how each architectural change enables increasingly complex sequence representations. I learned how nucleotide embeddings represent A/C/G/T as learned vectors, how positional embeddings provide sequence order, how self-attention allows nucleotides at different positions to interact, and how multi-head attention, residual connections, LayerNorm and feed-forward networks work together within a Transformer encoder.
+
+<br>
 
 | Project | Architecture         | What I learned                                                                                                      |
 | ------- | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
