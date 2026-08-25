@@ -9,9 +9,18 @@ This repository documents my journey of understanding and experimenting with the
 
 <br>
 
+
+| Project | Architecture         | What I learned                                                                                                      |
+| ------- | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 1       | Feed-forward NN      | Learning a simple sequence-level rule                                                                               |
+| 2       | CNN                  | Detecting local sequence patterns/motifs                                                                            |
+| 3       | Self-attention       | Modelling relationships between distant positions                                                                   |
+| 4       | Multi-head attention | Learning multiple attention patterns in parallel                                                                    |
+| 5       | Transformer encoder  | Combining attention, positional information, FFN, residual connections and LayerNorm into a complete sequence model |
+
+
 ## Tools
 - PyTorch
-- Hugging Face (transformers & datasets)
 - Python3
 - NumPy
 - Matplotlib
