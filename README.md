@@ -1,15 +1,26 @@
 # Transformers from scratch
 
-## Overview
 This repository documents my journey of understanding and experimenting with the Transformer architecture from first principles. The goal was to develop an implementation-level understanding of how each component works. 
+
+---
+
+## Table of Contents
+
+- [Overview](#-Overview)
+- [Tools](#-Tools)
+- [Subprojects](#-Subprojects)
+- [Important limitation](#-Important-limitation)
+- [Acknowledgements](#-Acknowledgements)
+
+---
+
+## Overview
+
+I progressively built a DNA sequence model from a feed-forward network → CNN → self-attention → multi-head self-attention → Transformer encoder, learning how each architectural change enables increasingly complex sequence representations. I learned how nucleotide embeddings represent A/C/G/T as learned vectors, how positional embeddings provide sequence order, how self-attention allows nucleotides at different positions to interact, and how multi-head attention, residual connections, LayerNorm and feed-forward networks work together within a Transformer encoder.
 
 <br>
 
 ![Alt text](README_workflow.png)
-
-<br>
-
-I progressively built a DNA sequence model from a feed-forward network → CNN → self-attention → multi-head self-attention → Transformer encoder, learning how each architectural change enables increasingly complex sequence representations. I learned how nucleotide embeddings represent A/C/G/T as learned vectors, how positional embeddings provide sequence order, how self-attention allows nucleotides at different positions to interact, and how multi-head attention, residual connections, LayerNorm and feed-forward networks work together within a Transformer encoder.
 
 <br>
 
@@ -23,6 +34,8 @@ I progressively built a DNA sequence model from a feed-forward network → CNN �
 
 <br>
 
+---
+
 ## Tools
 - PyTorch
 - Python3
@@ -30,7 +43,7 @@ I progressively built a DNA sequence model from a feed-forward network → CNN �
 - Matplotlib
 - Black (code formatting)
 
-<br>
+---
 
 ## Subprojects
 To keep my learning structured, I organized it into several subprojects:
@@ -82,12 +95,12 @@ This project introduces a full Transformer encoder allowing the model to further
 - ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalisation, and a Feed-Forward Network.
 - ```interpret.py```: The aim is to analyse the trained Transformer by inspecting its learned embeddings, attention patterns and intermediate representations to understand what the model has learned from the DNA sequences.
 
-<br>
+---
 
 ## Important limitation
 The model was trained on a synthetic DNA dataset, so the observed attention patterns should not be interpreted as confirmed biological mechanisms. The interpretation work demonstrates how to investigate learned sequence representations and provides a foundation for testing whether similar patterns are recovered from real biological data.
 
-<br>
+---
 
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool. The workflow diagram in README was generated with ChatGPT.
