@@ -2,7 +2,6 @@
 
 This repository documents my journey of understanding and experimenting with the Transformer architecture from first principles. The goal was to develop an implementation-level understanding of how each component works. 
 
----
 
 ## Table of Contents
 
@@ -17,7 +16,6 @@ This repository documents my journey of understanding and experimenting with the
 - [Transformer interpretation](#transformer-interpretation)
 - [Important limitation](#important-limitation)
 - [Acknowledgements](#acknowledgements)
-
 
 ---
 
@@ -41,8 +39,6 @@ I progressively built a DNA sequence model from a feed-forward network â†’ CNN â
 
 <br>
 
----
-
 ## Tools
 - PyTorch
 - Python3
@@ -50,7 +46,7 @@ I progressively built a DNA sequence model from a feed-forward network â†’ CNN â
 - Matplotlib
 - Black (code formatting)
 
----
+<br>
 
 ## Implementation details
 
@@ -68,6 +64,8 @@ The aim of the model is to classify synthetic DNA sequences into one of two clas
   
 - ```train.py```: This script defines and trains a feed-forward neural network (FFNN) comprising an embedding layer, a mean pooling operation, and a linear classification layer. 
 
+---
+
 ### 2. Convolutional Neural Network (CNN)
 
 **Objective**
@@ -79,6 +77,8 @@ The aim of this project is to classify DNA sequences based on whether they conta
 - ```data.py```: This script generates a DNA dataset similar to the ```FFNN``` model, however here half of the sequences are forced to contain the motif "ATG".
   
 - ```train.py```: This model is a 1D convolutional neural network (CNN) that embeds DNA sequences, detects local sequence motifs using convolutional filters, aggregates the strongest motif signals via global max pooling, and classifies the sequence with a fully connected output layer.
+
+---
 
 ### 3. A single-layer self-attention NN
 
@@ -92,6 +92,8 @@ The aim is to learn self-attention from scratch by predicting whether a DNA sequ
   
 - ```train.py```: This model is a self-attention neural network that embeds DNA sequences, adds positional information, uses self-attention to learn relationships between nucleotides across the entire sequence, and classifies the sequence using a fully connected output layer.
 
+---
+
 ### 4. Multi-head self-attention network
 
 **Objective**
@@ -100,9 +102,11 @@ This project aims to improve on the single-head self-attention model by using mu
 
 **Implementation**
 
-- ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
+- ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```3.self_attention``` folder.
 
-- ```train.py```: Two changes compared with Project 3 (the ```self_attention``` folder): the model now uses PyTorch's built-in MultiheadAttention layer and learns several attention patterns ("heads") simultaneously. Everything else remained the same.
+- ```train.py```: Two changes compared with project 3 (the ```3.self_attention``` folder): the model now uses PyTorch's built-in MultiheadAttention layer and learns several attention patterns ("heads") simultaneously. Everything else remained the same.
+
+---
 
 ### 5. Full transformer encoder
 
@@ -112,7 +116,7 @@ This project introduces a full Transformer encoder allowing the model to further
 
 **Implementation**
 
-- ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
+- ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```3.self_attention``` folder.
 - ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalisation, and a Feed-Forward Network.
 - ```interpret.py```: The aim is to analyse the trained Transformer by inspecting its learned embeddings, attention patterns and intermediate representations to understand what the model has learned from the DNA sequences.
 
@@ -154,12 +158,10 @@ The representation of a selected nucleotide is examined at different stages of t
 
 Together, these analyses provide insight into how the Transformer represents individual nucleotides and processes sequence-level context through its encoder.
 
----
+<br>
 
 ## Important limitation
 The model was trained on a synthetic DNA dataset, so the observed attention patterns should not be interpreted as confirmed biological mechanisms. The interpretation work demonstrates how to investigate learned sequence representations and provides a foundation for testing whether similar patterns are recovered from real biological data.
-
----
 
 ## Acknowledgements
 ChatGPT (OpenAI) was used as a learning and reference tool. The workflow diagram in README was generated with ChatGPT.
