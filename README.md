@@ -14,8 +14,10 @@ This repository documents my journey of understanding and experimenting with the
   - [3. A single-layer self-attention NN](#3-a-single-layer-self-attention-nn)
   - [4. Multi-head self-attention network](#4-multi-head-self-attention-network)
   - [5. Full transformer encoder](#5-full-transformer-encoder)
+- [Transformer interpretation](#transformer-interpretation)
 - [Important limitation](#important-limitation)
 - [Acknowledgements](#acknowledgements)
+
 
 ---
 
@@ -113,6 +115,44 @@ This project introduces a full Transformer encoder allowing the model to further
 - ```data.py```: Exactly the same as ```data.py``` in the ```3. A single-layer self-attention NN``` project, see ```self_attention``` folder.
 - ```train.py```: The standalone multi-head self-attention network is replaced with a complete Transformer encoder block by adding residual connections, layer normalisation, and a Feed-Forward Network.
 - ```interpret.py```: The aim is to analyse the trained Transformer by inspecting its learned embeddings, attention patterns and intermediate representations to understand what the model has learned from the DNA sequences.
+
+**Training**
+
+The model was trained on 1,000 synthetic DNA sequences over 20 epochs.
+
+<p align="center">
+<img src="experiments/5.full_transformer_encoder/training_loss.png" width="500">
+</p>
+
+## Transformer interpretation
+
+The `interpret.py` script loads the trained model checkpoint and examines its learned representations and intermediate computations.
+
+**1. Learned nucleotide embeddings**
+
+The trained 16-dimensional embeddings for A, C, G and T are extracted and visualised as a heatmap.
+
+<p align="center">
+<img src="experiments/5.full_transformer_encoder/learned_embeddings.png" width="700">
+</p>
+
+**2. Self-attention patterns**
+
+A constructed DNA sequence containing `ATG` and `TAA` is passed through the trained model to inspect attention weights between sequence positions. The heatmap displays attention averaged across the four heads.
+
+<p align="center">
+<img src="experiments/5.full_transformer_encoder/attention_matrix.png" width="700">
+</p>
+
+**3. Intermediate representations**
+
+The representation of a selected nucleotide is examined at different stages of the encoder. Its original embedding is compared with its final representation after positional information, attention, residual connections, LayerNorm and the feed-forward network have been applied.
+
+<p align="center">
+<img src="experiments/5.full_transformer_encoder/representation_before_after.png" width="800">
+</p>
+
+Together, these analyses provide insight into how the Transformer represents individual nucleotides and processes sequence-level context through its encoder.
 
 ---
 
